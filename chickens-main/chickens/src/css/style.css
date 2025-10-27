@@ -1,0 +1,121 @@
+html,body {
+    font-family: 'Consolas';
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: black;
+}
+
+.game-screen {
+    position: relative; /* Important so absolute children are positioned relative to this container */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.start-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+#starsCanvasStart,
+#starsCanvasGame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0; /* make sure stars are at the back */
+}
+
+.spaceShip { z-index: 20; }
+.score { z-index: 25; }
+
+.start-text {
+    position: relative;
+    color: white;
+    font-size: 48px;
+    z-index: 1;
+}
+
+.hidden { display: none; }
+
+.score {
+    position: absolute;
+    top: 10px;
+    left: 100px;
+    color: white;
+    z-index: 10;
+}
+
+.spaceShip {
+    position: absolute;
+    background-image: url("../images/finalspaceship.png");
+    background-size: cover;
+    z-index: 20;
+    transition: transform 0.2s ease-out;
+}
+
+.spaceShip.move-left { transform: rotate(-12deg); }
+.spaceShip.move-right { transform: rotate(12deg); }
+
+.chicken {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url("../images/finalpile.png");
+    background-size: contain; /* makes full image visible */
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 15; /* above stars but below spaceship */
+}
+
+
+.missile {
+    position: absolute;
+    width: 40px; /* adjust as needed */
+    height: 20px;
+    background-image: url("../images/missile.png");
+    background-size: cover;
+    z-index: 18; /* above stars, below spaceship if you want */
+}
+
+.game-over {
+    display: none; /* hide by default */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.game-over-content {
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding: 50px;
+    border-radius: 10px;
+}
+
+.game-over-content button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+

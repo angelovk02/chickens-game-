@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Invaders</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="start-screen">
+        <canvas id="starsCanvasStart"></canvas>
+        <div class="start-text">Press to Start</div>
+    </div>
+
+    <div class="game-screen hidden">
+        <canvas id="starsCanvasGame"></canvas>
+        <div class="score">0 pts.</div>
+    </div>
+
+    <div class="game-over">
+        <div class="game-over-content">
+            <h2>Game Over</h2>
+            <p class="final-score"></p>
+            <button class="restart-btn">Restart</button>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/objects.js"></script>
+    <script src="js/starfield.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
